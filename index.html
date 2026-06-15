@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PLAYBOOK | RED STORM RACING DIVISION</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#703800",
+                    "on-primary-fixed": "#410007",
+                    "on-secondary-fixed-variant": "#5e4100",
+                    "on-secondary-fixed": "#271900",
+                    "on-secondary": "#422c00",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary-fixed": "#301400",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary-fixed-dim": "#ffba27",
+                    "on-surface-variant": "#e4bebc",
+                    "background": "#131313",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed": "#ffdea9",
+                    "on-tertiary-container": "#452000",
+                    "surface-container": "#201f1f",
+                    "outline": "#ab8987",
+                    "primary": "#ffb3b1",
+                    "surface": "#131313",
+                    "error": "#ffb4ab",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-container": "#ff535b",
+                    "surface-dim": "#131313",
+                    "inverse-primary": "#bb152c",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fbb400",
+                    "inverse-on-surface": "#313030",
+                    "surface-variant": "#353534",
+                    "on-primary": "#680011",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdcc4",
+                    "surface-container-highest": "#353534",
+                    "on-primary-container": "#5b000e",
+                    "secondary": "#ffd795",
+                    "on-tertiary": "#4e2500",
+                    "tertiary": "#ffb781",
+                    "outline-variant": "#5b403f",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed-dim": "#ffb781",
+                    "surface-tint": "#ffb3b1",
+                    "on-secondary-container": "#694900",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#393939",
+                    "tertiary-container": "#de7500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-desktop": "64px",
+                    "unit": "8px",
+                    "section-gap": "120px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "title-md": ["Montserrat"],
+                    "display-xl": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "technical-data": ["Space Grotesk"],
+                    "body-lg": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "label-caps": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                    "display-xl": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "technical-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #ff535b;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-white custom-scrollbar">
+<!-- Top Navigation -->
+<nav class="bg-background/90 backdrop-blur-md text-primary font-label-caps text-label-caps uppercase tracking-widest docked full-width top-0 sticky z-50 border-b border-outline-variant flat no shadows">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background font-black tracking-tighter">
+                PLAYBOOK
+            </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-primary border-t-2 border-primary pt-1 hover:opacity-80 transition-opacity" href="shop.html">Shop</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 hover:opacity-80" href="shop.html#collections">Collections</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 hover:opacity-80" href="about.html">About</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300 hover:opacity-80" href="contact.html">Journal</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block relative">
+<input class="bg-surface-container-low border-none text-[10px] tracking-widest px-4 py-2 w-48 focus:ring-1 focus:ring-primary" placeholder="SEARCH" type="text"/>
+</div>
+<div class="flex gap-4">
+<a class="scale-95 active:scale-90 transition-transform" data-auth-button="wishlist" href="shop.html?view=wishlist"><span class="material-symbols-outlined">favorite</span></a>
+<a class="scale-95 active:scale-90 transition-transform" data-auth-button="cart" href="cart.html"><span class="material-symbols-outlined">shopping_bag</span></a>
+<a class="scale-95 active:scale-90 transition-transform" data-auth-button="login" href="login.html"><span class="material-symbols-outlined">person</span></a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover grayscale contrast-125 opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-k19aYl2rbX9vBS2eJAXrC-0avmEJUossuxWcrgOVcubUiOS-dCDph7e0p-Y4P7K2H9l0Oaf3CuDtZQ99wD5mMi5xC2JhZQW_7IX7H3PFgGDfyfE02JxThQ9yUoyooRlvjeknfV4cnqB4ubZIztfyuTk_8ryWOlZ9qzjfx9OBVSh_EVjELbFEB4h8q-2kyb6gJyV6yMJv2XbxANKfgCTqP2YfX6tP7df8Kj2YURx8eFzIhGmHBlEAn4T0k8eyw6n9mvOpuq2TsjNV"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background/50"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl reveal-on-scroll" id="hero-content">
+<div class="flex items-center gap-4 mb-6">
+<div class="h-[2px] w-12 bg-primary-container"></div>
+<span class="font-technical-data text-technical-data text-secondary uppercase tracking-[0.3em]">Racing Division</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-background mb-4 leading-none uppercase italic">
+                    RED <span class="text-primary-container">STORM</span>
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">
+                    Crafted for the high-velocity individual. Experience the raw synergy of high-fashion aesthetics and technical performance.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6">
+<button id="hero-shop-button" type="button" class="bg-primary-container text-white font-title-md text-body-md px-10 py-5 rounded-none uppercase tracking-widest hover:bg-inverse-primary transition-colors duration-300">
+                        SHOP COLLECTION
+                    </button>
+<button class="border-2 border-white text-white font-title-md text-body-md px-10 py-5 rounded-none uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300">
+                        WATCH FILM
+                    </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 right-margin-desktop hidden lg:flex flex-col gap-8 items-end reveal-on-scroll">
+<div class="text-right">
+<p class="font-technical-data text-[10px] text-outline uppercase tracking-widest mb-2">Location</p>
+<p class="font-label-caps text-on-background">SAKHIR, BAHRAIN</p>
+</div>
+<div class="text-right">
+<p class="font-technical-data text-[10px] text-outline uppercase tracking-widest mb-2">Established</p>
+<p class="font-label-caps text-on-background">MMIV • 2024</p>
+</div>
+</div>
+</header>
+<!-- Brands/Stats Strip -->
+<div class="bg-surface-container-low border-y border-outline-variant py-8 overflow-hidden whitespace-nowrap">
+<div class="flex animate-marquee gap-24 items-center">
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Oversized Fit</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">240 GSM</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Bio Washed</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Soft &amp; Breathable</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Premium Print</span>
+<!-- Duplicate for infinite effect -->
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Oversized Fit</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">240 GSM</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Bio Washed</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Soft &amp; Breathable</span>
+<span class="font-technical-data text-headline-lg-mobile text-outline-variant uppercase opacity-40">Premium Print</span>
+</div>
+</div>
+<!-- New Arrivals (Bento Grid) -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-16 reveal-on-scroll">
+<div>
+<h2 class="font-display-xl text-headline-lg text-on-background uppercase mb-2 italic">New <span class="text-stroke">Arrivals</span></h2>
+<p class="font-technical-data text-technical-data text-outline uppercase tracking-[0.2em]">Drop 001: The Racing Suite</p>
+</div>
+<a id="hero-view-all" class="font-label-caps text-label-caps text-primary underline underline-offset-8 hover:text-on-background transition-colors" href="shop.html">VIEW ALL</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Main Featured -->
+<div class="md:col-span-7 bg-surface-container rounded-none overflow-hidden group relative h-[700px] reveal-on-scroll">
+<img alt="" class="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-700 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5BKNWXKe9yIOHoMG8D9o-T-oNECHYCXj8whErEUWWDJL4R4GVeDNjAE_S0sZeoDnnMm-rAT91I90FsOJYhZZCgwV2Ov8dVV71Q_WWW8y4B2CtY_yBCqULh83OwrPUZE0vdtce4r7ytVaCoyZUD6qkCzWEs1pIIEV0EMqIYFcE-Z3c73O_NwzpfOGeOGfJAAD-GDxwv5p2B_27h8lPwmi0DweW7iS7fyK25_9rUrO2Sbf-X6v25rFGI0QMsAXOGfTVQWNp7kWJ52Pm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="absolute bottom-8 left-8 transform translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+<span class="bg-primary-container text-white px-3 py-1 text-[10px] font-bold uppercase mb-4 inline-block">Exclusive</span>
+<h3 class="font-title-md text-headline-lg-mobile text-white uppercase mb-2">BAHRAIN CIRCUIT TEE</h3>
+<p class="text-secondary font-title-md text-body-md mb-6">$65.00</p>
+<button class="bg-white text-black px-8 py-3 text-[12px] font-bold uppercase tracking-widest">Add to Cart</button>
+</div>
+</div>
+<!-- Side Products -->
+<div id="featured-grid" class="md:col-span-5 grid grid-rows-2 gap-gutter">
+<div class="bg-surface-container-low border border-outline-variant overflow-hidden group relative reveal-on-scroll">
+<div class="absolute top-4 right-4 z-10">
+<span class="material-symbols-outlined text-white/50 hover:text-primary cursor-pointer">favorite</span>
+</div>
+<div class="h-full flex items-center justify-center p-8 bg-black/40">
+<!-- Placeholder for secondary view or detail -->
+<img alt="" class="max-h-full object-contain rotate-6 group-hover:rotate-0 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5BKNWXKe9yIOHoMG8D9o-T-oNECHYCXj8whErEUWWDJL4R4GVeDNjAE_S0sZeoDnnMm-rAT91I90FsOJYhZZCgwV2Ov8dVV71Q_WWW8y4B2CtY_yBCqULh83OwrPUZE0vdtce4r7ytVaCoyZUD6qkCzWEs1pIIEV0EMqIYFcE-Z3c73O_NwzpfOGeOGfJAAD-GDxwv5p2B_27h8lPwmi0DweW7iS7fyK25_9rUrO2Sbf-X6v25rFGI0QMsAXOGfTVQWNp7kWJ52Pm"/>
+</div>
+<div class="absolute bottom-6 left-6">
+<p class="font-label-caps text-on-surface-variant mb-1">AOP EDITION</p>
+<p class="font-technical-data text-secondary">$55.00</p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant flex flex-col items-center justify-center p-12 text-center reveal-on-scroll">
+<div class="w-20 h-20 border border-primary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-container scale-150">bolt</span>
+</div>
+<h4 class="font-title-md text-title-md uppercase mb-4">Limited Release</h4>
+<p class="font-body-md text-on-surface-variant mb-8 text-sm">Only 100 units produced per colorway. Secure your legacy.</p>
+<button class="text-white border-b-2 border-white pb-1 font-label-caps text-[10px] tracking-widest hover:text-primary hover:border-primary transition-colors">EXPLORE MATERIALS</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Section -->
+<section class="bg-surface-container-lowest py-section-gap">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative reveal-on-scroll">
+<div class="absolute -top-10 -left-10 w-40 h-40 border-l-2 border-t-2 border-primary-container opacity-20"></div>
+<div class="relative z-10 aspect-square overflow-hidden bg-surface-container">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy1sY1GHd_FiTpK_Kly2MmyMnZCYYkbJ04WzDUEGrg0B3WQmspP4kyofDbt4EI_bZ80Ug1TnWNAZAUevfRG4LYGsCB0MQeI6ZN8JEMo7Q3yLp2gYAYfLhklmuvO-IzJV68LcmBs15xCpoi0ZIzgIezbmXo--iAhJIwT27ITNZfHiRdhhMtzYbCJBIlx2ybK2YETJUWfToXPuOaLK0FmjTLvLeEt5D9nyBiJj3lAuxvGpANpHSFf8REtgxYMsTtTjUvHWm0GJJrtwe_"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-primary-container p-8 z-20">
+<p class="font-display-xl text-headline-lg text-white">#1</p>
+<p class="font-label-caps text-white text-[10px] tracking-tighter uppercase">Global Bestseller</p>
+</div>
+</div>
+<div class="reveal-on-scroll">
+<p class="font-technical-data text-secondary uppercase tracking-[0.4em] mb-4">Trending Now</p>
+<h2 class="font-display-xl text-display-xl text-on-background mb-8 leading-tight">VIRAT KOHLI <br/> <span class="text-stroke italic">LEGACY EDITION</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                        Not all heroes wear capes. Some wear legacy. The Virat Kohli Edition features aggressive geometric art, premium 240 GSM heavy cotton, and a fit designed for legends.
+                    </p>
+<div class="grid grid-cols-2 gap-8 mb-12">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container">groups</span>
+<span class="font-label-caps text-on-background">UNISEX FIT</span>
+</div>
+<div class="h-[1px] w-full bg-outline-variant"></div>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container">verified</span>
+<span class="font-label-caps text-on-background">CERTIFIED QUALITY</span>
+</div>
+<div class="h-[1px] w-full bg-outline-variant"></div>
+</div>
+</div>
+<button class="group flex items-center gap-6">
+<span class="bg-white text-black w-14 h-14 flex items-center justify-center rounded-full group-hover:bg-primary-container transition-colors duration-300">
+<span class="material-symbols-outlined font-bold">arrow_forward</span>
+</span>
+<span class="font-label-caps text-label-caps text-white tracking-[0.3em] uppercase group-hover:text-primary transition-colors">Discover the Collection</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<h2 class="text-center font-display-xl text-headline-lg text-on-background uppercase mb-20 italic">The <span class="text-primary-container">Collective</span></h2>
+<div class="relative">
+<div class="flex gap-gutter" id="testimonial-track">
+<!-- Testimonial 1 -->
+<div class="min-w-[320px] md:min-w-[450px] bg-surface-container-low p-10 border border-outline-variant">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic text-white mb-10">"The quality of the 240 GSM fabric is insane. It's heavy but breathes perfectly. Best streetwear investment I've made this year."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYtOyfU0gBpgD4CJ70gBpY1H-XjAVWl4fJr4bIo-F4Ogo2Ly3hCUL3JUOc0H-cxZigzwZ4Y5fmzkKVOLCBmbAiEpCNSmDaeT-HQl27OX9MN7Hf8hBGWZMNfLMCd3aqLytwHxwTJxlcradqyOSc9A7Wizhh0PTh9Ogcn78nLHKZU2yrUC73ZfBh06UiduLkSABR6bPMOt8tHccaTH5DuUGkf0ZVM843pv74KNDEG1FHA9JPksPIybhBCYly-tg_Zuue-Y8ux0C6ntoA"/>
+</div>
+<div>
+<p class="font-label-caps text-on-background">MARCUS REED</p>
+<p class="font-technical-data text-[10px] text-outline uppercase tracking-widest">Verified Athlete</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="min-w-[320px] md:min-w-[450px] bg-surface-container-low p-10 border border-outline-variant">
+<div class="flex gap-1 mb-6 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-lg text-body-lg italic text-white mb-10">"The Bahrain Circuit print detail is high-def. You can really see the depth of the track layout. Total conversation starter."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-variant overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW3FWHj-m7hlrfBsyq_uG595UyB9f4fwlk0aD2iJDN1pJju9LTFWy54Dad7qeeIJegYVYBF1PUgl-SDZgqjJCB5qnrAZfR60m3KLFIpqC5kk_Tq-9tommBANx1Z2zlZIAMVQkdWAtYDliLQb5tGBRFLVFE6T6Uo2tavFcBmCS2XVh_kIQwe8nzjfXFk7IF6fcI2db1h4YfgUtCiAaYzSrArNl4wWW07AHkx6bTETrWOaazU3EXvYmySBbw1j6NG6LJm_NC-bgGGsma"/>
+</div>
+<div>
+<p class="font-label-caps text-on-background">SARAH L.</p>
+<p class="font-technical-data text-[10px] text-outline uppercase tracking-widest">Fashion Curator</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="py-section-gap">
+<div class="bg-primary-container py-24 px-margin-mobile">
+<div class="max-w-4xl mx-auto text-center reveal-on-scroll">
+<h2 class="font-display-xl text-headline-lg text-on-primary-container mb-6 uppercase italic">Join the Inner Circle</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container/80 mb-10">Get early access to drops, exclusive racing events, and members-only pricing.</p>
+<form class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto">
+<input class="flex-1 bg-white/10 border-white/30 text-white placeholder:text-white/50 px-6 py-5 font-technical-data focus:ring-white focus:border-white" placeholder="YOUR EMAIL ADDRESS" type="email"/>
+<button class="bg-black text-white px-12 py-5 font-title-md text-body-md uppercase tracking-widest hover:bg-surface-variant transition-all">SUBSCRIBE</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-background text-primary font-body-md text-body-md border-t border-outline-variant mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-display-xl text-headline-lg text-on-background mb-8 uppercase tracking-tighter">PLAYBOOK</div>
+<p class="text-on-surface-variant text-sm max-w-xs mb-8">
+                    The intersection of luxury and velocity. We don't just make apparel; we build the uniform for the relentless.
+                </p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">language</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-on-background mb-8 uppercase">Explore</h5>
+<ul class="flex flex-col gap-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Shop All</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Collections</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">New Arrivals</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-on-background mb-8 uppercase">Support</h5>
+<ul class="flex flex-col gap-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-8 border border-outline-variant">
+<h5 class="font-label-caps text-on-background mb-4 uppercase">Track Status</h5>
+<div class="relative mb-6">
+<input class="w-full bg-background border-outline-variant text-[12px] tracking-widest px-4 py-3 focus:ring-primary focus:border-primary" placeholder="ORDER ID" type="text"/>
+</div>
+<button class="w-full border-2 border-primary-container text-primary-container py-3 font-label-caps hover:bg-primary-container hover:text-white transition-all">CHECK ORDER</button>
+</div>
+</div>
+<div class="border-t border-outline-variant py-8 px-margin-mobile md:px-margin-desktop text-center">
+<p class="font-technical-data text-[10px] text-outline uppercase tracking-[0.4em]">© 2024 PLAYBOOK STUDIOS. ALL RIGHTS RESERVED. FOR THE TRUE RACERS.</p>
+</div>
+</footer>
+<script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Simple smooth scroll behavior for manual track (mock carousel)
+        const track = document.getElementById('testimonial-track');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        track.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+        });
+        track.addEventListener('mouseleave', () => isDown = false);
+        track.addEventListener('mouseup', () => isDown = false);
+        track.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX) * 2;
+            track.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+<script type="module" src="js/index-page.js"></script>
+<style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+        #testimonial-track {
+            cursor: grab;
+            user-select: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        #testimonial-track::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</body></html>

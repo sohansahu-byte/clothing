@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PLAYBOOK | VIRAT KOHLI EDITION</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#703800",
+                        "on-primary-fixed": "#410007",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "on-secondary-fixed": "#271900",
+                        "on-secondary": "#422c00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-fixed": "#301400",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary-fixed-dim": "#ffba27",
+                        "on-surface-variant": "#e4bebc",
+                        "background": "#0A0A0A",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#ffdea9",
+                        "on-tertiary-container": "#452000",
+                        "surface-container": "#201f1f",
+                        "outline": "#ab8987",
+                        "primary": "#bb152c",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#ff535b",
+                        "surface-dim": "#131313",
+                        "inverse-primary": "#bb152c",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fbb400",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc4",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#5b000e",
+                        "secondary": "#ffd795",
+                        "on-tertiary": "#4e2500",
+                        "tertiary": "#ffb781",
+                        "outline-variant": "#5b403f",
+                        "primary-fixed": "#ffdad8",
+                        "tertiary-fixed-dim": "#ffb781",
+                        "surface-tint": "#ffb3b1",
+                        "on-secondary-container": "#694900",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "tertiary-container": "#de7500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "section-gap": "120px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Montserrat"],
+                        "display-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "technical-data": ["Space Grotesk"],
+                        "body-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                        "display-xl": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "technical-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0A;
+            color: #E5E2E1;
+            -webkit-font-smoothing: antialiased;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333333;
+        }
+        .product-image-zoom:hover img {
+            transform: scale(1.05);
+        }
+        .size-btn:hover {
+            border-color: #bb152c;
+            color: #bb152c;
+        }
+        .active-size {
+            background-color: #bb152c !important;
+            border-color: #bb152c !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+<!-- TopNavBar -->
+<header class="bg-background/90 backdrop-blur-md text-primary font-label-caps text-label-caps uppercase tracking-widest docked full-width top-0 sticky z-50 border-b border-outline-variant flat no shadows">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background font-black tracking-tighter">
+                PLAYBOOK
+            </div>
+<div class="hidden md:flex gap-8">
+<a class="text-primary border-t-2 border-primary pt-1 hover:opacity-80 transition-opacity" href="#">Shop</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Collections</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">About</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-low border-none text-[10px] tracking-widest pl-10 pr-4 py-2 w-48 focus:ring-1 focus:ring-primary" placeholder="SEARCH" type="text"/>
+</div>
+<div class="flex gap-4">
+<button data-auth-button="wishlist" class="material-symbols-outlined hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">favorite</button>
+<button data-auth-button="cart" class="material-symbols-outlined hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">shopping_bag</button>
+<button data-auth-button="login" class="material-symbols-outlined hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">person</button>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Image Gallery (Bento Style) -->
+<div class="lg:col-span-7 grid grid-cols-2 gap-4">
+<div class="col-span-2 aspect-[4/5] overflow-hidden bg-surface-container border border-outline-variant relative group product-image-zoom">
+<img id="product-main-image" alt="Virat Kohli Edition Tee Front and Back" class="product-gallery-image w-full h-full object-cover transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5BKNWXKe9yIOHoMG8D9o-T-oNECHYCXj8whErEUWWDJL4R4GVeDNjAE_S0sZeoDnnMm-rAT91I90FsOJYhZZCgwV2Ov8dVV71Q_WWW8y4B2CtY_yBCqULh83OwrPUZE0vdtce4r7ytVaCoyZUD6qkCzWEs1pIIEV0EMqIYFcE-Z3c73O_NwzpfOGeOGfJAAD-GDxwv5p2B_27h8lPwmi0DweW7iS7fyK25_9rUrO2Sbf-X6v25rFGI0QMsAXOGfTVQWNp7kWJ52Pm"/>
+<div class="absolute top-4 left-4 bg-primary text-white font-label-caps text-[10px] px-3 py-1 tracking-widest">EXCLUSIVE RELEASE</div>
+</div>
+<div class="aspect-square bg-surface-container border border-outline-variant overflow-hidden">
+<img class="product-gallery-image w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="A macro detail shot of a premium black cotton fabric with 240 GSM weight, showcasing the intricate weave and matte finish. The lighting is dramatic, casting deep shadows that emphasize the high-quality texture and heavy streetwear aesthetic of the garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTI4vuLx0naKci560q0b1ImlyBg1-32oHDcqUPDvUat1U9rpkt8vXQuh5MD7vLIJfduKYghBsGvPq6ba3wp-j-2nfLYfDyckh1D9KQNCS4ETD2NjF7qCcAjFsv2hfoRRf27juSX0l0Ylb7eO1-RlCXn8lY075zS9Q3D-QhlAKfdaDK661UJEV5owbSUucwrDyjzBDpYky5TzqdguezUrGTyHNKpR19i3oRB1COq2zgH0QXUiWlwXLmBbrhWNQgz05vQEfeZHJc9_yF"/>
+</div>
+<div class="aspect-square bg-surface-container border border-outline-variant overflow-hidden">
+<img class="product-gallery-image w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" data-alt="An editorial close-up of a high-quality graphic print on a black oversized t-shirt, featuring vibrant colors and sharp geometric shapes. The style is aggressive and modern, reflecting a luxury streetwear vibe with intense contrast and high-velocity energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA1dePuG_dchOzqliur4IwC-Yts2JZGs3t2bd9u4y7qz47OuEyFqpw3EYgzrN2av0sBF3itI0IU6ImWBzrG6jbXWu07H6nelzrO3vlnXax7sr5u0Kga40-1DeIdkj2CLNgcHmc0LS1-UaChOOeGE8_ZTXIOVQc-j_FU6sVGpF3KB1eD98yU_IsYPueiqLcxNsjcHne2kRmsxTJa5FA5AVAJSn3JTkSnBZ1ma_IGT_CiRRShfAwE_jPaCbrZCkTN8MpJfPR6DjsS0cv"/>
+</div>
+</div>
+<!-- Product Info -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<div>
+<h2 id="product-collection" class="font-label-caps text-label-caps text-secondary tracking-[0.2em] mb-2 uppercase">Virat Kohli Edition</h2>
+<h1 id="product-title" class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background uppercase mb-4 leading-tight">Signature <br/>Oversized Tee</h1>
+<div class="flex items-center gap-4">
+<span id="product-price" class="font-title-md text-secondary">$85.00</span>
+<span class="text-on-surface-variant font-technical-data line-through">$110.00</span>
+</div>
+<p id="stock-status" class="font-technical-data text-on-surface-variant uppercase tracking-widest mt-4">IN STOCK: Ready to Ship</p>
+</div>
+<div class="h-px bg-outline-variant w-full"></div>
+<div class="space-y-4">
+<p id="product-description" class="font-body-md text-on-surface-variant leading-relaxed">
+                        Not all heroes wear capes. Some wear legacy. Engineered for those who command respect both on and off the field. This signature piece from the Virat Kohli collection combines aggressive aesthetic with peak comfort.
+                    </p>
+<ul class="font-technical-data text-on-surface space-y-2">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            240 GSM Premium Heavyweight Cotton
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            Signature "VK18" Art-Style Print
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            Oversized Streetwear Fit
+                        </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                            Double-Needle Stitched Hem
+                        </li>
+</ul>
+</div>
+<!-- Size Selector -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-on-background">SELECT SIZE</span>
+<button class="font-technical-data text-[10px] text-on-surface-variant hover:text-primary transition-colors underline">SIZE GUIDE</button>
+</div>
+<div class="grid grid-cols-5 gap-2">
+<button class="size-btn border border-outline-variant py-3 font-technical-data transition-all">S</button>
+<button class="size-btn border border-outline-variant py-3 font-technical-data transition-all">M</button>
+<button class="size-btn border border-primary py-3 font-technical-data transition-all active-size">L</button>
+<button class="size-btn border border-outline-variant py-3 font-technical-data transition-all">XL</button>
+<button class="size-btn border border-outline-variant py-3 font-technical-data transition-all">XXL</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 mt-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<span class="font-technical-data text-[12px] text-on-surface">IN STOCK: Ready to Ship</span>
+</div>
+<button id="add-to-cart-button" class="bg-primary text-white font-title-md py-5 w-full uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all">
+                        Add to Cart
+                    </button>
+<button id="wishlist-button" class="border-2 border-white text-white font-title-md py-5 w-full uppercase tracking-widest hover:bg-white hover:text-background active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">favorite</span>
+                        Add to Wishlist
+                    </button>
+</div>
+<!-- Technical Features -->
+<div class="grid grid-cols-3 gap-4 pt-8">
+<div class="text-center space-y-2">
+<span class="material-symbols-outlined text-primary text-3xl">eco</span>
+<p class="font-technical-data text-[10px] uppercase text-on-surface-variant">PREMIUM COTTON</p>
+</div>
+<div class="text-center space-y-2">
+<span class="material-symbols-outlined text-primary text-3xl">straighten</span>
+<p class="font-technical-data text-[10px] uppercase text-on-surface-variant">OVERSIZED FIT</p>
+</div>
+<div class="text-center space-y-2">
+<span class="material-symbols-outlined text-primary text-3xl">groups</span>
+<p class="font-technical-data text-[10px] uppercase text-on-surface-variant">UNISEX DESIGN</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Atmospheric Section -->
+<section class="mt-section-gap relative h-[600px] overflow-hidden flex items-center justify-center">
+
+<div class="relative z-10 text-center max-w-2xl px-6">
+<h3 class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-white mb-6 uppercase italic">Built For Dominance</h3>
+<p class="font-body-lg text-white/80 mb-8 italic">"Self-belief and hard work will always earn you success."</p>
+<div class="flex flex-wrap justify-center gap-12 font-label-caps text-primary tracking-widest">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">bolt</span> HUMBLE.</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">center_focus_strong</span> FOCUSED.</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">shield</span> UNSTOPPABLE.</span>
+</div>
+</div>
+</section>
+<!-- Recommended / More in Collection -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background uppercase">The Collection</h2>
+<a class="font-label-caps text-primary underline underline-offset-8" href="#">VIEW ALL</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container border border-outline-variant mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="A professional fashion photograph of a male model from behind wearing an oversized black streetwear hoodie with a high-contrast graphic on the back. The lighting is cinematic with a strong rim light, set against a dark, gritty urban background with industrial textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY7UuNccozk28vTfxzexEMluJ_QAg6qSnxu0K3l4ukVZo7AQwhX0C4CiPjgl40dVLpmEID5DBKsfl-ggfTksHEBJV6tQQg9YLp0JxrPXFq-KW8Jag_bUPCSBYghxBEEfthA4Yki-FR72oDnsHCswTyiaTsONnhfwZePR8bY83jHK8flNRaoSsv0AE8l8d2zph656OEURt4IuMnFhwPjaukIV69gufOM5lQ1CLI6NA1uluz-nJ3D7BNDhsxdSrVk5dUrJYrOWFCWRng"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-white text-black px-6 py-2 font-label-caps text-[10px]">QUICK VIEW</span>
+</div>
+</div>
+<h4 class="font-label-caps text-on-background mb-1">LEGACY HOODIE</h4>
+<p class="font-technical-data text-secondary">$120.00</p>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container border border-outline-variant mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="A dynamic shot of premium athletic sneakers in black and red, positioned on a dark reflective surface. The aesthetic is ultra-modern and aggressive, with sharp highlights catching the sleek synthetic materials and bold branding, echoing the luxury streetwear theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCt8gpmvS0H6fMb43hmFcRLcVC1UPK2MO4iRJz4l5wL1cIoXQNZTt0SR9MCCDt89ybth4qnFJOAE0dPvubc1CH9Vpe6xamgsSXQMXZZXvfdhJhOHDMwdjwTni6Faw39vX9O6GH4cl4tbTrYug13w59ZA411zxGNgkNEK6BAU00EsqdpV7EDwD3Q_8SowxJlNabOTflXfDNw0ROoia6x6KFe_yXlcJ_o2MVsSPGhGEc5xfPLpv_QDIMthtZ8L0twRWJT6DWDTIx6h10"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-white text-black px-6 py-2 font-label-caps text-[10px]">QUICK VIEW</span>
+</div>
+</div>
+<h4 class="font-label-caps text-on-background mb-1">STORM RUNNERS</h4>
+<p class="font-technical-data text-secondary">$185.00</p>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container border border-outline-variant mb-4 overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="A minimalist photograph of a high-quality black canvas sports bag featuring subtle embossed gold logos. The bag is placed in a minimalist environment with soft, high-contrast lighting that highlights the luxury matte finish and premium hardware components." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf9PtKUa7bOFPKyL8kn6vjGBAKsRKkxowexVmxeQ6pYZ35cbQYnjK6ZveX-fRNbe4CmpG9f2COXJIu2vjY2dd80hCpQ3RfLuYSV11BKQ2cYXfESM3gdBBRkkRGMmqiG_H6Auw8VbqFKW0d1r99qbeZwkKUJVbiK_UnnFNgwNM8RyNuEPy5EhS_JTjPHYIZ6Xz-8-_O7qStlkznXLuvBsCcPtTYDauxFiGLk8RSWqFE1ko5-tH8Sxn8IrW--oMVb1_mmQfCWcr_lXsf"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="bg-white text-black px-6 py-2 font-label-caps text-[10px]">QUICK VIEW</span>
+</div>
+</div>
+<h4 class="font-label-caps text-on-background mb-1">PRO-DASH DUFFLE</h4>
+<p class="font-technical-data text-secondary">$145.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background font-body-md text-body-md border-t border-outline-variant mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-display-xl text-headline-lg text-on-background mb-6">PLAYBOOK</div>
+<p class="text-on-surface-variant text-sm max-w-xs">Redefining performance apparel through the lens of luxury and athletic aggression.</p>
+</div>
+<div>
+<h5 class="font-label-caps text-on-background mb-6 uppercase tracking-widest">Shop</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">All Products</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">VK Limited Edition</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Streetwear</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Accessories</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-on-background mb-6 uppercase tracking-widest">Support</h5>
+<ul class="space-y-4">
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a></li>
+<li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-on-background mb-6 uppercase tracking-widest">Newsletter</h5>
+<p class="text-on-surface-variant text-sm mb-4">JOIN THE ELITE. GET UPDATES ON DROPS.</p>
+<div class="flex">
+<input class="bg-surface-container-low border border-outline-variant text-xs p-3 w-full focus:ring-1 focus:ring-primary border-r-0" placeholder="EMAIL ADDRESS" type="email"/>
+<button class="bg-primary text-white px-6 font-label-caps text-[10px]">JOIN</button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-on-surface-variant text-[10px] tracking-widest">
+                © 2024 PLAYBOOK STUDIOS. ALL RIGHTS RESERVED.
+            </div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant text-xl cursor-pointer hover:text-primary transition-colors">face_nod</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xl cursor-pointer hover:text-primary transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xl cursor-pointer hover:text-primary transition-colors">smart_display</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        sizeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sizeButtons.forEach(b => b.classList.remove('active-size'));
+                btn.classList.add('active-size');
+            });
+        });
+
+        // Add to Cart Interaction
+        const addToCartBtn = document.querySelector('button.bg-primary');
+        addToCartBtn.addEventListener('click', () => {
+            const originalText = addToCartBtn.innerText;
+            addToCartBtn.innerText = 'ADDED TO BAG';
+            addToCartBtn.classList.replace('bg-primary', 'bg-green-600');
+            setTimeout(() => {
+                addToCartBtn.innerText = originalText;
+                addToCartBtn.classList.replace('bg-green-600', 'bg-primary');
+            }, 2000);
+        });
+    </script>
+<script type="module" src="js/product-page.js"></script>
+</body></html>

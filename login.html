@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PLAYBOOK | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#131313',
+                        'on-background': '#e5e2e1',
+                        'surface-container': '#201f1f',
+                        'surface-container-high': '#2a2a2a',
+                        outline: '#ab8987',
+                        primary: '#ffb3b1',
+                        'on-primary': '#680011',
+                        secondary: '#ffd795',
+                        'on-surface-variant': '#e4bebc'
+                    },
+                    fontFamily: {
+                        'display-xl': ['Playfair Display'],
+                        'title-md': ['Montserrat'],
+                        'technical-data': ['Space Grotesk'],
+                        'label-caps': ['Space Grotesk']
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { background: #131313; color: #e5e2e1; }
+        input:focus { outline: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<header class="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-outline px-6 py-4">
+<div class="max-w-container-max mx-auto flex items-center justify-between">
+<div class="font-display-xl text-headline-lg font-black tracking-tighter">PLAYBOOK</div>
+<a class="font-label-caps uppercase tracking-widest text-on-surface-variant hover:text-primary transition" href="index.html">Home</a>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-6 py-20">
+<section class="max-w-md mx-auto bg-surface-container-high border border-outline p-10 rounded-3xl shadow-2xl">
+<div class="mb-10">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.3em] text-secondary">Member Access</span>
+<h1 class="mt-4 font-display-xl text-4xl uppercase">Sign in</h1>
+<p class="mt-4 text-on-surface-variant">Enter your credentials to access the PLAYBOOK experience.</p>
+</div>
+<form id="login-form" class="space-y-6">
+<div>
+<label class="block text-on-surface-variant uppercase text-[11px] tracking-[0.2em] mb-2">Email</label>
+<input name="email" type="email" required class="w-full bg-background border border-outline px-4 py-3 text-on-background placeholder:text-on-surface-variant focus:border-primary" placeholder="you@example.com"/>
+</div>
+<div>
+<label class="block text-on-surface-variant uppercase text-[11px] tracking-[0.2em] mb-2">Password</label>
+<input name="password" type="password" required class="w-full bg-background border border-outline px-4 py-3 text-on-background placeholder:text-on-surface-variant focus:border-primary" placeholder="••••••••"/>
+</div>
+<button type="submit" class="w-full bg-primary text-on-primary uppercase tracking-[0.2em] py-4 font-bold">Sign In</button>
+<div class="flex justify-between text-xs text-on-surface-variant uppercase tracking-[0.2em]">
+<a class="hover:text-primary transition" href="signup.html">Create Account</a>
+<a class="hover:text-primary transition" href="reset.html">Forgot Password?</a>
+</div>
+</form>
+</section>
+</main>
+<script type="module">
+    import { initAuth } from './js/auth.js';
+    initAuth();
+</script>
+</body>
+</html>

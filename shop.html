@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PLAYBOOK | Premium Streetwear Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Playfair+Display:wght@700;900&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#703800",
+                        "on-primary-fixed": "#410007",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "on-secondary-fixed": "#271900",
+                        "on-secondary": "#422c00",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-fixed": "#301400",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed-variant": "#92001c",
+                        "secondary-fixed-dim": "#ffba27",
+                        "on-surface-variant": "#e4bebc",
+                        "background": "#131313",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed": "#ffdea9",
+                        "on-tertiary-container": "#452000",
+                        "surface-container": "#201f1f",
+                        "outline": "#ab8987",
+                        "primary": "#ffb3b1",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#ff535b",
+                        "surface-dim": "#131313",
+                        "inverse-primary": "#bb152c",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "secondary-container": "#fbb400",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary": "#680011",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdcc4",
+                        "surface-container-highest": "#353534",
+                        "on-primary-container": "#5b000e",
+                        "secondary": "#ffd795",
+                        "on-tertiary": "#4e2500",
+                        "tertiary": "#ffb781",
+                        "outline-variant": "#5b403f",
+                        "primary-fixed": "#ffdad8",
+                        "tertiary-fixed-dim": "#ffb781",
+                        "surface-tint": "#ffb3b1",
+                        "on-secondary-container": "#694900",
+                        "surface-container-low": "#1c1b1b",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "tertiary-container": "#de7500"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "section-gap": "120px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Montserrat"],
+                        "display-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "technical-data": ["Space Grotesk"],
+                        "body-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                        "display-xl": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "technical-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .product-card:hover .quick-add { opacity: 1; transform: translateY(0); }
+        .quick-add { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: #ffb3b1;
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+        .category-link.active {
+            color: #ffb3b1;
+            padding-left: 8px;
+            border-left: 2px solid #ffb3b1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<nav class="bg-background/90 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant" id="TopNavBar">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background font-black tracking-tighter cursor-pointer">
+                PLAYBOOK
+            </div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-primary border-t-2 border-primary pt-1" href="#">Shop</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Collections</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">About</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Journal</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low border border-outline-variant px-3 py-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-[11px] font-technical-data tracking-widest uppercase w-32 placeholder:text-outline" placeholder="SEARCH CATALOGUE" type="text"/>
+</div>
+<div class="flex gap-4">
+<button data-auth-button="wishlist" class="hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-background">favorite</span>
+</button>
+<button data-auth-button="cart" class="hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform relative">
+<span class="material-symbols-outlined text-on-background">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container text-[8px] font-bold w-3.5 h-3.5 flex items-center justify-center">2</span>
+</button>
+<button data-auth-button="login" class="hover:opacity-80 transition-opacity scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-on-background">person</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col md:flex-row gap-gutter">
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="sticky top-28 space-y-10">
+<div>
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest mb-6 border-b border-outline-variant pb-2">Categories</h3>
+<ul id="categories-list" class="categories-list space-y-4 font-technical-data text-technical-data text-on-surface-variant">
+<li><a class="category-link active transition-all duration-300 block" href="#">All Collections</a></li>
+<li><a class="category-link hover:text-on-background transition-all duration-300 block" href="#">Limited Editions</a></li>
+<li><a class="category-link hover:text-on-background transition-all duration-300 block" href="#">The Athlete Series</a></li>
+<li><a class="category-link hover:text-on-background transition-all duration-300 block" href="#">Oversized Grails</a></li>
+<li><a class="category-link hover:text-on-background transition-all duration-300 block" href="#">Raw Essentials</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest mb-6 border-b border-outline-variant pb-2">Size</h3>
+<div class="grid grid-cols-3 gap-2">
+<button class="border border-outline-variant py-2 font-technical-data text-xs hover:bg-primary-container hover:text-on-primary-container transition-colors">S</button>
+<button class="border border-outline-variant py-2 font-technical-data text-xs hover:bg-primary-container hover:text-on-primary-container transition-colors">M</button>
+<button class="border border-outline-variant py-2 font-technical-data text-xs bg-primary-container text-on-primary-container">L</button>
+<button class="border border-outline-variant py-2 font-technical-data text-xs hover:bg-primary-container hover:text-on-primary-container transition-colors">XL</button>
+<button class="border border-outline-variant py-2 font-technical-data text-xs hover:bg-primary-container hover:text-on-primary-container transition-colors">XXL</button>
+</div>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest mb-6 border-b border-outline-variant pb-2">Price Range</h3>
+<input class="w-full h-1 bg-surface-container-highest appearance-none cursor-pointer mb-4" max="500" min="50" type="range" value="350"/>
+<div class="flex justify-between font-technical-data text-xs text-on-surface-variant">
+<span>$50</span>
+<span class="text-secondary">$350+</span>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full bg-surface-container border border-outline-variant text-on-surface font-label-caps text-[10px] py-3 tracking-widest uppercase hover:bg-surface-variant transition-colors">Clear All Filters</button>
+</div>
+</div>
+</aside>
+<section class="flex-grow">
+<div class="flex justify-between items-end mb-12 border-b border-outline-variant pb-4">
+<div>
+<span class="font-technical-data text-xs text-secondary tracking-widest uppercase">The Vault</span>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Latest Drops</h1>
+</div>
+<div class="flex items-center gap-2 font-technical-data text-xs text-on-surface-variant">
+<span>SORT BY:</span>
+<select class="bg-transparent border-none focus:ring-0 text-on-background font-bold cursor-pointer">
+<option>MOST POPULAR</option>
+<option>PRICE: HIGH TO LOW</option>
+<option>PRICE: LOW TO HIGH</option>
+<option>NEWEST</option>
+</select>
+</div>
+</div>
+<div id="shop-product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-16">
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="Virat Kohli Edition Tee" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv35C3clkxuwWnjFNl8RZl_Pd9DkQ9ZgSUzmGwX8YHSJmhEjaw1mE2qIFZDgrQRq35oYQ1y41X7YhSKm32BGGMHsgJXizvJLJqq5StSJy8coxGFNADHaPDbVNOwzf321uAuDaFOaEXzVD7Eybt_fkKT3kKFqMteXqKZWrvbkosoYC3z7b04_TmwWt5IiLdEG2lALbcQrH9X1CujbgKnBZpsa0iJ21E2ko9NvvhdKj0M7zTS7cx0jONHFBJYJ15aeMmZ-H5W8iHce5r"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary px-3 py-1 font-label-caps text-[9px] tracking-widest uppercase">Limited Edition</span>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Athlete Series</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">Virat Kohli Edition</h2>
+<span class="font-title-md text-body-lg text-secondary">$120.00</span>
+</div>
+</div>
+</div>
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="Aneesh Pojari Edition Tee" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHiYUiS_YvJQUnJk0JVQTf1DfXG8zuHFpn8-qeLg2U38M0gW749BPYEEjvBTt0ih2dkhAyi2WQ3fcQ2jxV3KRxlVyQjGuNjvA7P0rKbFuN5-LhkqrSfi67TQ-coDiGnod4p1eFFP16fYLVs1O3mfsfhD8jEATp-m_clkq_N3RWj_pzpf7wwRZkRLsLSQ9H6rfrnnmjDklFN0fDQHShYdmAeFo0LaOISsIR1w7QuBGL0Bh3h53VbW4zhzMwXG6fh4Kp-R57W9A5psiC"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Legacy Series</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">Billori Heritage</h2>
+<span class="font-title-md text-body-lg text-secondary">$115.00</span>
+</div>
+</div>
+</div>
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="Bahrain International Circuit AOP Edition" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXyUvysEjtlxuY4UH8TPHTcbt3U9xHvnfEhk6vNc0-TCIQexzRyrQVuLxxbEMW2SAYpjxkcl_DSnZnZd7Wtxs6VZZ-sOPVJQvUGwhTD5JkBIteBO6NI_Nm_wRqAJgyWYxKG3_69S1glsQycd_Zkqf-M7XSwxzeFdy_HhdIJtQ6zaFDPFYCicxF4J8yXt4lRc-Md1VZ_tkJnOlI3c5ixAovJ1EM57nS2s1M72O24_7WhkMtY_FR_aXVejmEiocY3ifYDeimjt0dVKm2"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 font-label-caps text-[9px] tracking-widest uppercase">Racing Division</span>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Circuit Series</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">Bahrain G.A.O.P</h2>
+<span class="font-title-md text-body-lg text-secondary">$145.00</span>
+</div>
+</div>
+</div>
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="RCB Repeater Exclusive" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmKD1sINFQIVJ4ZNGyQKLP0KX0TOSMjK9gOBfA9I6yWoZwQdluBJzD52nlOVu8cR-TNSBWDYWWdQnrqQOeo91aXJhh8lDMY544NzhhUyPMubgfj2btIgJfntLcaq9V_d0ZWnFvdpeMlxHIGpD0bL3a5oiepBzWB00vVN1kCmBJ86pcEk-T8E7VTlCmxg1rVzdJ9j-TEMjEuPjsBRJpgVbrOCISGfJthsnxJmyVYON_qsLinL9Aui5Ek3XPSlJVFbnUDrWCIO0okuF-"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Franchise Exclusives</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">RCB Repeater</h2>
+<span class="font-title-md text-body-lg text-secondary">$98.00</span>
+</div>
+</div>
+</div>
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="Red Storm Oversized Tee" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArtcSw7BmvP45ZelqKsgdBpUt30jVs0lFRuguh7ObTW7_c4m46bB29j2037StgM1Wpf_VeMKiH1Dl7eBpFIozQ75p-O8Z4UPbIgsTE0v3A_kRQOheV52_8tB_NKzfELsENWt4px_pDTtd_0XV3O6Qw-RisEp0CCqyWSmZgTLoMVXGbnN1wO9VMsyMleisH4-mehnWsyTmbavWDEOTPKgjyoa3wLc4RSMpt7NOqpBwpTq2w2YC35rHZypx0d8Au6jeE8D9nYuD6SphX"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Performance Grails</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">Red Storm Tee</h2>
+<span class="font-title-md text-body-lg text-secondary">$135.00</span>
+</div>
+</div>
+</div>
+<div class="product-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden bg-surface-container-low mb-6 border border-outline-variant">
+<img alt="Liquid Silk Dress" class="w-full h-full object-cover filter grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmR0u47FE6UoOkGSfBnzSr8Np90sMGRuPQgSPYPJPGtT-_JFEFrGf9H_ejRKjs80T8oo26ltvVZL5bn3bIF_odWT-4GQDWhY-yb-bdGlvzu1jXMQYyShsrRPqf9u92bhOG1cBR_mTMDaDtio4mrINTtYVm9SHpsfn1poNqTazdt0lktvza2PM-pRm3roV73JYGXB0YB9vevdo7XgIOMPNcEgyJ0VxpDK7bn4-Ot3TyRLAcrBnkD15PRPZI0oCTFgj_IBVxPXIUJ78n"/>
+<div class="absolute inset-x-0 bottom-0 p-4 quick-add flex gap-2">
+<button class="flex-grow bg-primary-container text-on-primary-container font-label-caps text-[10px] py-3 tracking-widest uppercase font-bold">Quick Add</button>
+<button class="w-12 bg-background/80 backdrop-blur-md flex items-center justify-center border border-outline-variant hover:bg-primary transition-colors hover:text-on-primary">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-surface-bright text-on-surface px-3 py-1 font-label-caps text-[9px] tracking-widest uppercase">New Arrival</span>
+</div>
+</div>
+<div class="space-y-1">
+<h4 class="font-technical-data text-xs text-on-surface-variant tracking-widest uppercase">Silks &amp; Essence</h4>
+<div class="flex justify-between items-start">
+<h2 class="font-title-md text-body-lg text-on-background uppercase">Liquid Silk Maxi</h2>
+<span class="font-title-md text-body-lg text-secondary">$240.00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-24 flex justify-center border-t border-outline-variant pt-12">
+<button class="group flex items-center gap-4 font-label-caps text-[11px] tracking-widest uppercase font-bold py-4 px-12 bg-surface-container-high border border-outline-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+                    Load More Artifacts
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-y-1 transition-transform">expand_more</span>
+</button>
+</div>
+</section>
+</main>
+<footer class="bg-background border-t border-outline-variant mt-section-gap" id="Footer">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-display-xl text-headline-lg text-on-background font-black tracking-tighter mb-8">
+                    PLAYBOOK
+                </div>
+<p class="max-w-md font-body-md text-on-surface-variant mb-8 leading-relaxed">
+                    FOR THE ONES WHO LIVE AT THE INTERSECTION OF RAW ATHLETICISM AND UNAPOLOGETIC STYLE. OUR GARMENTS ARE NOT JUST APPAREL; THEY ARE MANIFESTOS OF EXCLUSIVITY AND PERFORMANCE.
+                </p>
+<div class="flex gap-6">
+<a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+</a>
+<a class="w-10 h-10 border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4">Navigations</h4>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Shop</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Collections</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-secondary tracking-widest uppercase mb-4">Legal &amp; Ops</h4>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a>
+<div class="mt-8">
+<span class="block font-technical-data text-[10px] text-outline tracking-[.3em] uppercase mb-4">Newsletter</span>
+<div class="flex border-b border-outline-variant">
+<input class="bg-transparent border-none focus:ring-0 w-full py-2 font-technical-data text-xs" placeholder="EMAIL ADDRESS" type="email"/>
+<button class="material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4 max-w-container-max mx-auto">
+<span class="font-technical-data text-[10px] text-outline tracking-[.2em]">© 2024 PLAYBOOK STUDIOS. ALL RIGHTS RESERVED.</span>
+<div class="flex gap-8 font-technical-data text-[10px] text-outline tracking-[.2em]">
+<span>BANGALORE / GLOBAL</span>
+<span>DESIGNED FOR PERFORMANCE</span>
+</div>
+</div>
+</footer>
+<script>
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.category-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+<script type="module" src="js/shop-page.js"></script>
+</body></html>

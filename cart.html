@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cart | APEX NOIR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Playfair+Display:wght@700;900&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#131313",
+                        "tertiary": "#ffb781",
+                        "outline": "#ab8987",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#452000",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "on-secondary": "#422c00",
+                        "secondary-container": "#fbb400",
+                        "secondary-fixed-dim": "#ffba27",
+                        "on-surface": "#e5e2e1",
+                        "on-error": "#690005",
+                        "on-primary": "#680011",
+                        "primary-container": "#ff535b",
+                        "surface-variant": "#353534",
+                        "primary": "#ffb3b1",
+                        "surface-tint": "#ffb3b1",
+                        "tertiary-fixed": "#ffdcc4",
+                        "tertiary-fixed-dim": "#ffb781",
+                        "inverse-on-surface": "#313030",
+                        "secondary": "#ffd795",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#ffdea9",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#703800",
+                        "inverse-primary": "#bb152c",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-bright": "#393939",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-fixed-variant": "#5e4100",
+                        "tertiary-container": "#de7500",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-fixed": "#ffdad8",
+                        "outline-variant": "#5b403f",
+                        "on-surface-variant": "#e4bebc",
+                        "on-primary-container": "#5b000e",
+                        "on-secondary-container": "#694900",
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed-variant": "#92001c",
+                        "on-primary-fixed": "#410007",
+                        "on-tertiary": "#4e2500",
+                        "on-secondary-fixed": "#271900",
+                        "surface-container-high": "#2a2a2a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "display-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "title-md": ["Montserrat"],
+                        "technical-data": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "display-xl": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-md": ["24px", { "lineHeight": "32px", "fontWeight": "800" }],
+                        "technical-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        .primary-btn {
+            background-color: #bb152c;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .primary-btn:hover {
+            background-color: #ff535b;
+            transform: scale(1.02);
+        }
+        .ghost-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 50%;
+            background-color: white;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .ghost-underline:hover::after {
+            width: 100%;
+        }
+        .product-card-img {
+            filter: grayscale(20%);
+            transition: filter 0.4s ease;
+        }
+        .product-card-img:hover {
+            filter: grayscale(0%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #333333; }
+    </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-background/90 backdrop-blur-md docked full-width top-0 sticky z-50 border-b border-outline-variant">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-on-background font-black tracking-tighter" href="#">PLAYBOOK</a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Shop</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Collections</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">About</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#">Journal</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button data-auth-button="wishlist" class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">favorite</button>
+<div class="relative group">
+<button data-auth-button="cart" class="material-symbols-outlined text-primary scale-95 active:scale-90 transition-transform">shopping_bag</button>
+<span class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">2</span>
+</div>
+<button data-auth-button="login" class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">person</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<div class="flex flex-col lg:flex-row gap-gutter">
+<!-- Cart Items List -->
+<div class="flex-grow">
+<h1 class="font-display-xl text-headline-lg md:text-display-xl mb-12 border-b border-outline-variant pb-6">Your Selection</h1>
+<div id="cart-items" class="space-y-8">
+<!-- Item 1 -->
+<div class="flex flex-col md:flex-row gap-6 p-6 bg-surface-container-low border border-[#333333] group">
+<div class="w-full md:w-48 h-64 md:h-48 bg-[#1A1A1A] overflow-hidden">
+<img alt="Signature Oversized Tee" class="w-full h-full object-cover product-card-img" data-alt="A high-fashion shot of a premium heavy-cotton oversized black t-shirt displayed on a stark minimalist concrete pedestal. The lighting is aggressive and high-contrast, casting deep cinematic shadows that emphasize the architectural drapery of the fabric. The overall mood is luxurious, urban, and intimidating, featuring a pure black background with subtle red rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmvHosqfBRsluAjO26Rih_zIYsy2YdAvQG0mh7HKChqyutTj5rL6YrawYOsQC_M0XLvaEzYQzgVMv4U5jkfNgpDCGnOvXCw50yHJObqPQJM3v1GFN51m8UzaQHfyaAe7n0843xEmlmH7PoYeEAMi9Xnf68djgvLjEcsm0FqrxNLMn3DmGHyE21ka5_fHoX4qy1d63oRpwhLTE01LxIWarr-MDm6--KY6Y8gjx2rvdUPnAFMZExNhxSWgMaBg5T2SVz1-oSlQcgQtiJ"/>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-title-md text-title-md text-on-background uppercase mb-1">Signature Oversized Tee</h2>
+<p class="font-technical-data text-technical-data text-on-surface-variant uppercase tracking-widest">Midnight Black / XL</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">close</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex items-center border border-outline-variant">
+<button class="px-4 py-2 hover:bg-surface-variant transition-colors">-</button>
+<span class="px-6 py-2 font-technical-data border-x border-outline-variant">1</span>
+<button class="px-4 py-2 hover:bg-surface-variant transition-colors">+</button>
+</div>
+<span class="font-title-md text-secondary">$125.00</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col md:flex-row gap-6 p-6 bg-surface-container-low border border-[#333333] group">
+<div class="w-full md:w-48 h-64 md:h-48 bg-[#1A1A1A] overflow-hidden">
+<img alt="Legacy Hoodie" class="w-full h-full object-cover product-card-img" data-alt="Close up detail of a luxury heavyweight hoodie in charcoal grey with intricate stitching details. The garment is presented in a dark, atmospheric studio setting with a singular beam of warm golden light catching the texture of the weave. The image captures the intersection of streetwear and high-end fashion, utilizing a deep moody color palette of shadows and metallic accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5K4u1zDPo_UbVHLm3rje0F82b-1i23-35P73-gqOcYfG40xMZqjmiv7QwoD-lEAIgAFstfFtfUaRpn_0paL-jyGS1HBWMtZePZDwOjjSrs_uN95w5Vg_mBflEIpGUth5PGiK0W89vq0YZkdTXA0OhFMtuKUvxGUuGqjN1bVo2tmAZDuouFpJsCMkIMBck0ItzveDUa3IMTC39BN313zfd42ADvsxmLNumf1k19k8mC9872iI6aFh5lAk7h6fIROmcT2zeaEmOKVEC"/>
+</div>
+<div class="flex flex-col justify-between flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-title-md text-title-md text-on-background uppercase mb-1">Legacy Hoodie</h2>
+<p class="font-technical-data text-technical-data text-on-surface-variant uppercase tracking-widest">Storm Grey / L</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">close</button>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="flex items-center border border-outline-variant">
+<button class="px-4 py-2 hover:bg-surface-variant transition-colors">-</button>
+<span class="px-6 py-2 font-technical-data border-x border-outline-variant">1</span>
+<button class="px-4 py-2 hover:bg-surface-variant transition-colors">+</button>
+</div>
+<span class="font-title-md text-secondary">$210.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Checkout Summary -->
+<aside class="w-full lg:w-[400px]">
+<div id="cart-totals" class="sticky top-32 p-8 bg-surface-container-high border border-outline-variant">
+<h3 class="font-label-caps text-label-caps uppercase tracking-[0.2em] mb-8 text-on-surface-variant">Order Summary</h3>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span>$335.00</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Shipping</span>
+<span>Calculated at checkout</span>
+</div>
+<div class="flex justify-between font-body-md">
+<span class="text-on-surface-variant">Tax</span>
+<span>$26.80</span>
+</div>
+<div class="border-t border-outline-variant pt-4 mt-4 flex justify-between">
+<span class="font-title-md text-on-background uppercase">Total</span>
+<span class="font-title-md text-secondary">$361.80</span>
+</div>
+</div>
+<button class="w-full primary-btn py-5 font-title-md text-white uppercase tracking-widest mb-6">
+                        Secure Checkout
+                    </button>
+<div class="flex items-center gap-4 text-on-surface-variant font-technical-data text-[12px] uppercase">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span>Secure SSL encrypted payment</span>
+</div>
+<div class="mt-8">
+<p class="font-label-caps text-[10px] uppercase text-on-surface-variant tracking-widest leading-loose">
+                            Free shipping on orders over $500. Luxury packaging included as standard.
+                        </p>
+</div>
+</div>
+</aside>
+</div>
+<!-- Recommendations Carousel -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-[0.3em]">Complete The Look</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-2">Recommended for You</h2>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors material-symbols-outlined">chevron_left</button>
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors material-symbols-outlined">chevron_right</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Rec 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-[#1A1A1A] overflow-hidden mb-6 border border-[#333333]">
+<img alt="Tech Cargo Pants" class="w-full h-full object-cover product-card-img" data-alt="A minimalist photograph of a high-performance athletic tech-fleece pant in obsidian black. The fabric texture is displayed in extreme detail, showing the intricate moisture-wicking weave. The lighting is low-key with sharp highlights, creating a sense of velocity and technical precision. Set against a dark, industrial steel background with red accent lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv3kLXmWx5DarB39dIId3SWjB1j9ay0SDUgYypZ-TcZO3rlVRNTW5WgZ31vdxZ0Ms3JUYXTqBPVi1nNvWIyP6LShjjZZJfJAla2CyV6zRXRcy4xQNSKo1dGjbQyfVGjrCHYPLUJ66BhCmbo7DGITn8Avwfc1MO_S7E2KHIlK7FbGj3RuKij24W4qSTCySUY8hG2Z0RLcFx9cqCYJv2S8Yq6XEfUzywlkpblBiUsvBuDCygGyBt2vjjVbzpnMzPbsyw1HKd3UuRLZl9"/>
+<span class="absolute top-4 left-4 font-technical-data text-[10px] bg-background px-3 py-1 border border-outline-variant uppercase tracking-widest">New Arrival</span>
+</div>
+<h3 class="font-title-md text-body-lg text-on-background uppercase mb-1">Tech Cargo Pants</h3>
+<p class="font-title-md text-secondary">$185.00</p>
+</div>
+<!-- Rec 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-[#1A1A1A] overflow-hidden mb-6 border border-[#333333]">
+<img alt="Structured Cap" class="w-full h-full object-cover product-card-img" data-alt="Premium streetwear accessories including a structured black cap and a heavy chain detail. The composition is artistic and editorial, with soft diffuse lighting that highlights the matte finish of the fabric and the cold gleam of the metal. The palette is strictly monochromatic blacks and greys with a single intense red light source from the side for dramatic effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBNOZRRQh5jZU3tR1BuwTFDx4RvA-9LyAY3e_pj6qiTq4nfdFPUetUvhFtP33aRC4qeZ5BCNEhdKqFX3ZI4GopU98XPD2zJyS5Q3zTFdVGE4-j99MKmsyrLBGTN2-xe1QOzpR9H_CZFjD30jKlJk_5eToZhpRYcf4G2RwmK53utB2Qu15Kh_F6Pwu5cr5HUBkyn6NRPHqqKpgAJJe_Qk1zzT1DDmTvWLY5naUtOo7T7OXR-ue6ufeNmiuHtSA03swmthx_27g_RJQN"/>
+</div>
+<h3 class="font-title-md text-body-lg text-on-background uppercase mb-1">Structured Cap</h3>
+<p class="font-title-md text-secondary">$65.00</p>
+</div>
+<!-- Rec 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-[#1A1A1A] overflow-hidden mb-6 border border-[#333333]">
+<img alt="Noir Velocity Sneaker" class="w-full h-full object-cover product-card-img" data-alt="Close-up of premium leather high-top sneakers in a deep black finish with scarlet red stitching details. The sneakers are floating in a dark void with dynamic smoke effects around the base. The lighting is harsh and theatrical, emphasizing the luxurious texture of the leather and the aggressive silhouette of the footwear. High-contrast athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3RLkwl-1Gqr5U2CSnKtFDkOpI-u78UnBC9GuFXWfUDP2M1pBlnx2GBzKWY6p52HgDxLBl-Fv99NVcZnmdFwLhPISof-2msDaK2jQWZvH5FcDghzZy4soMYmJM4SjM6nYqRIjKZiJQmbG-I1mgdjhdpHXAv1VqamGfZ6FB8fw0IManIi8-3MKus_YVFkB8fEHPKetwuCYsEvvDJvpyJzbhxbHFNiUahq-7rbIzngumPHJ2GaS8_nIAk7Xrl27p3nbMxpCDUAE_CUMk"/>
+<span class="absolute top-4 left-4 font-technical-data text-[10px] bg-primary-container text-on-primary-container px-3 py-1 uppercase tracking-widest font-bold">Limited</span>
+</div>
+<h3 class="font-title-md text-body-lg text-on-background uppercase mb-1">Noir Velocity Sneaker</h3>
+<p class="font-title-md text-secondary">$450.00</p>
+</div>
+<!-- Rec 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[3/4] bg-[#1A1A1A] overflow-hidden mb-6 border border-[#333333]">
+<img alt="Selvedge Denim" class="w-full h-full object-cover product-card-img" data-alt="A pair of dark-washed raw selvedge denim jeans laid out on an architectural slate surface. The shot focuses on the high-quality stitching and the heavy weight of the fabric. The mood is artisan and rugged yet refined, with cool blue ambient light and warm golden focal points on the hardware. Minimalist and high-end streetwear styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7G2WDoqNxKkXsrsr5Tel4vFavjOx9fKW88kZeqmm1x3N9b8JSmJS1nCGnoGc0536Lb42FqI0affVeHTOf5HWk-iT7Wrs58PgiRlHQaK6KgmIqJTahNwPXWXwbmtE8MfeIDKVr2OrgZPRVKhfAZXDobsZ8eklIoC4vJRQIZD8_SKdngWlsdWlBrji87CuwIImIyCy1BWbtw5-rWZrmpUnUwZRnyzdIvgACttnsXcVP7kOalvaMhihoWcy3MrOiLuLGeFvjRARjTjM-"/>
+</div>
+<h3 class="font-title-md text-body-lg text-on-background uppercase mb-1">Selvedge Denim</h3>
+<p class="font-title-md text-secondary">$220.00</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant mt-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max mx-auto">
+<div class="md:col-span-1">
+<div class="font-display-xl text-headline-lg text-on-background font-black tracking-tighter mb-6">PLAYBOOK</div>
+<p class="font-body-md text-on-surface-variant max-w-[280px]">Forging the intersection of high-luxury aesthetics and raw athletic performance.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-on-background uppercase mb-2">Navigation</h4>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Shop All</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Collections</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">New Arrivals</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Sustainability</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-on-background uppercase mb-2">Support</h4>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Shipping &amp; Returns</a>
+<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact Us</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-on-background uppercase mb-2">Newsletter</h4>
+<p class="font-body-md text-on-surface-variant mb-4 text-[14px]">Join the collective for early access to drops.</p>
+<div class="flex border-b border-outline-variant pb-2">
+<input class="bg-transparent border-none focus:ring-0 font-label-caps text-on-surface-variant w-full" placeholder="EMAIL ADDRESS" type="email"/>
+<button class="material-symbols-outlined text-primary">arrow_forward</button>
+</div>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center">
+<span class="font-technical-data text-[10px] tracking-widest text-on-surface-variant/60 uppercase">© 2024 PLAYBOOK STUDIOS. ALL RIGHTS RESERVED.</span>
+</div>
+</footer>
+<script>
+        // Micro-interactions and subtle atmospheric effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.primary-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.style.transform = 'scale(0.95)';
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.style.transform = 'scale(1.02)';
+                });
+            });
+
+            // Parallax-ish image hover effect
+            const productImages = document.querySelectorAll('.product-card-img');
+            productImages.forEach(img => {
+                img.addEventListener('mousemove', (e) => {
+                    const { left, top, width, height } = img.getBoundingClientRect();
+                    const x = (e.clientX - left) / width;
+                    const y = (e.clientY - top) / height;
+                    img.style.transform = `scale(1.05) translate(${(x - 0.5) * 10}px, ${(y - 0.5) * 10}px)`;
+                });
+                img.addEventListener('mouseleave', () => {
+                    img.style.transform = 'scale(1) translate(0, 0)';
+                });
+            });
+        });
+    </script>
+<script type="module" src="js/cart-page.js"></script>
+</body></html>

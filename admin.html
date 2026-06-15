@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PLAYBOOK | Admin Management Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&family=Space+Grotesk:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#703800",
+                    "on-primary-fixed": "#410007",
+                    "on-secondary-fixed-variant": "#5e4100",
+                    "on-secondary-fixed": "#271900",
+                    "on-secondary": "#422c00",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-tertiary-fixed": "#301400",
+                    "on-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#92001c",
+                    "secondary-fixed-dim": "#ffba27",
+                    "on-surface-variant": "#e4bebc",
+                    "background": "#131313",
+                    "on-background": "#e5e2e1",
+                    "secondary-fixed": "#ffdea9",
+                    "on-tertiary-container": "#452000",
+                    "surface-container": "#201f1f",
+                    "outline": "#ab8987",
+                    "primary": "#ffb3b1",
+                    "surface": "#131313",
+                    "error": "#ffb4ab",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-container": "#ff535b",
+                    "surface-dim": "#131313",
+                    "inverse-primary": "#bb152c",
+                    "on-error": "#690005",
+                    "primary-fixed-dim": "#ffb3b1",
+                    "secondary-container": "#fbb400",
+                    "inverse-on-surface": "#313030",
+                    "surface-variant": "#353534",
+                    "on-primary": "#680011",
+                    "inverse-surface": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#ffdcc4",
+                    "surface-container-highest": "#353534",
+                    "on-primary-container": "#5b000e",
+                    "secondary": "#ffd795",
+                    "on-tertiary": "#4e2500",
+                    "tertiary": "#ffb781",
+                    "outline-variant": "#5b403f",
+                    "primary-fixed": "#ffdad8",
+                    "tertiary-fixed-dim": "#ffb781",
+                    "surface-tint": "#ffb3b1",
+                    "on-secondary-container": "#694900",
+                    "surface-container-low": "#1c1b1b",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#393939",
+                    "tertiary-container": "#de7500"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-desktop": "64px",
+                    "unit": "8px",
+                    "section-gap": "120px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "title-md": ["Montserrat"],
+                    "display-xl": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "technical-data": ["Space Grotesk"],
+                    "body-lg": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "label-caps": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "title-md": ["24px", {"lineHeight": "32px", "fontWeight": "800"}],
+                    "display-xl": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "technical-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0A0A0A; color: #E5E2E1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .glass-surface { background: rgba(26, 26, 26, 0.8); backdrop-filter: blur(12px); border: 1px solid #333333; }
+        .chart-path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dash 3s ease-in-out forwards; }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #ffb3b1 !important; ring: 0 !important; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 gap-4 z-50">
+<div class="flex items-center gap-3 mb-6 px-2">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface leading-tight">Admin Panel</h2>
+<p class="font-technical-data text-technical-data text-on-surface-variant opacity-60">Management Suite</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg transition-transform translate-x-1 nav-item" href="#" id="nav-dashboard" onclick="showSection('dashboard')">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-technical-data text-technical-data">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors nav-item" href="#" id="nav-inventory" onclick="showSection('inventory')">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-technical-data text-technical-data">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors nav-item" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-technical-data text-technical-data">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors nav-item" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-technical-data text-technical-data">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors nav-item" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-technical-data text-technical-data">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-outline-variant">
+<button class="w-full text-left flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-technical-data text-technical-data">Settings</span>
+</button>
+<button class="w-full text-left flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant rounded-lg transition-colors text-error">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-technical-data text-technical-data">Logout</span>
+</button>
+</div>
+</aside>
+<main class="ml-64 min-h-screen p-margin-desktop bg-background">
+<header class="flex justify-between items-end mb-12">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background" id="page-title">Performance Dashboard</h1>
+<p class="font-body-md text-on-surface-variant opacity-70">Welcome back, Admin. System operational at 100%.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 uppercase tracking-widest hover:opacity-80 active:scale-95 transition-all" onclick="showSection('add-product')">
+                    Add New Product
+                </button>
+</div>
+</header>
+<!-- DASHBOARD OVERVIEW -->
+<section class="space-y-gutter" id="section-dashboard">
+<div class="grid grid-cols-4 gap-gutter">
+<div class="bg-surface-container-low p-6 border border-outline-variant rounded-none hover:bg-surface-container transition-colors">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">Net Revenue (Monthly)</p>
+<h3 class="font-title-md text-title-md text-primary">$142,890.00</h3>
+<div class="mt-4 flex items-center text-green-400 text-xs gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +14.2% from last month
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 border border-outline-variant rounded-none hover:bg-surface-container transition-colors">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">Total Sales</p>
+<h3 class="font-title-md text-title-md">1,248 Units</h3>
+<div class="mt-4 flex items-center text-green-400 text-xs gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +5.8% increase
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 border border-outline-variant rounded-none hover:bg-surface-container transition-colors">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">Active Users</p>
+<h3 class="font-title-md text-title-md">4,821</h3>
+<div class="mt-4 flex items-center text-primary text-xs gap-1">
+<span class="material-symbols-outlined text-sm">bolt</span> High engagement rate
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 border border-outline-variant rounded-none hover:bg-surface-container transition-colors">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">Stock Alert</p>
+<h3 class="font-title-md text-title-md text-secondary">12 Skus Low</h3>
+<div class="mt-4 flex items-center text-secondary text-xs gap-1">
+<span class="material-symbols-outlined text-sm">warning</span> Action required
+                    </div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="col-span-2 bg-surface-container-low p-8 border border-outline-variant">
+<div class="flex justify-between items-center mb-8">
+<h4 class="font-label-caps text-label-caps uppercase">Revenue Flow</h4>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-bold uppercase tracking-wider">7 Days</span>
+<span class="px-3 py-1 bg-primary text-on-primary text-[10px] font-bold uppercase tracking-wider">30 Days</span>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<svg class="w-full h-full" viewbox="0 0 800 200">
+<path class="chart-path" d="M0,150 Q100,50 200,120 T400,80 T600,160 T800,20" fill="none" stroke="#ffb3b1" stroke-width="4"></path>
+<path d="M0,150 Q100,50 200,120 T400,80 T600,160 T800,20 L800,200 L0,200 Z" fill="url(#grad1)" opacity="0.2"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#ffb3b1;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#ffb3b1;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 border border-outline-variant flex flex-col">
+<h4 class="font-label-caps text-label-caps uppercase mb-8">Recent Activity</h4>
+<ul class="space-y-6 flex-1">
+<li class="flex gap-4">
+<div class="w-1 bg-primary h-full"></div>
+<div>
+<p class="text-sm font-bold">New Order #8921</p>
+<p class="text-xs text-on-surface-variant opacity-60">2 minutes ago</p>
+</div>
+</li>
+<li class="flex gap-4">
+<div class="w-1 bg-secondary h-full"></div>
+<div>
+<p class="text-sm font-bold">Stock Low: 'Red Storm' Hoodie</p>
+<p class="text-xs text-on-surface-variant opacity-60">1 hour ago</p>
+</div>
+</li>
+<li class="flex gap-4">
+<div class="w-1 bg-outline h-full"></div>
+<div>
+<p class="text-sm font-bold">New User Registration</p>
+<p class="text-xs text-on-surface-variant opacity-60">3 hours ago</p>
+</div>
+</li>
+<li class="flex gap-4">
+<div class="w-1 bg-primary h-full"></div>
+<div>
+<p class="text-sm font-bold">Payout Processed: $4.2k</p>
+<p class="text-xs text-on-surface-variant opacity-60">Yesterday</p>
+</div>
+</li>
+</ul>
+<button class="mt-8 text-xs font-label-caps uppercase tracking-widest text-primary underline">View All Activity</button>
+</div>
+</div>
+</section>
+<!-- INVENTORY SECTION -->
+<section class="hidden space-y-gutter" id="section-inventory">
+<div class="flex justify-between items-center bg-surface-container-low p-6 border border-outline-variant mb-6">
+<div class="flex gap-4 w-full max-w-lg">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-variant border-none pl-10 pr-4 py-2 text-sm font-technical-data placeholder:opacity-50" placeholder="Search products, SKUs, collections..." type="text"/>
+</div>
+<select class="bg-surface-variant border-none text-sm font-technical-data py-2 px-4 focus:ring-0">
+<option>All Collections</option>
+<option>Red Storm</option>
+<option>Minimalist Tech</option>
+</select>
+</div>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant hover:bg-surface-variant"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 border border-outline-variant hover:bg-surface-variant"><span class="material-symbols-outlined">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant font-label-caps text-xs uppercase tracking-widest">
+<th class="py-4 px-6">Product</th>
+<th class="py-4 px-6">SKU</th>
+<th class="py-4 px-6">Collection</th>
+<th class="py-4 px-6">Price</th>
+<th class="py-4 px-6">Inventory</th>
+<th class="py-4 px-6">Status</th>
+<th class="py-4 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-6 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up studio photography of a luxury red and black techwear hoodie with modular pockets and heavy zippers. Cinematic lighting highlights the premium nylon texture against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKrYJGrv7fLWUufQNqaAtn7l6Yud6Wqe1ofXZFG-HnMRYNyqPHhR03KyipBm0VUsWjemjs9c6izxODA3ssXsMXiyECjhurPIGpI2OOP7GB2ro_peJdFwRhAm2DrALbEnlql5vZ44VzFUU3kvoxPxgArxP6O0AvwdCubMRL1NXgfHZY7MnxpQoSH89b3bij_1qDkB4G10vdjTHdTWYNy4vvmU2NuyK5Xhd_7ectcYbJv0-W5Yevu2IjRrsN5O47waLCM9NyBaDQcmXa"/>
+</div>
+<span class="font-bold">Red Storm Hoodie</span>
+</td>
+<td class="py-4 px-6 font-technical-data text-xs opacity-60">RS-001-BLK</td>
+<td class="py-4 px-6">Apparel</td>
+<td class="py-4 px-6 text-secondary font-bold">$189.00</td>
+<td class="py-4 px-6">42 in stock</td>
+<td class="py-4 px-6"><span class="px-2 py-0.5 bg-green-900/30 text-green-400 text-[10px] font-bold uppercase tracking-tighter border border-green-500/30">Active</span></td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-6 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-fashion oversized bomber jacket in deep obsidian black with metallic accents and heavy embroidery. Professional product shot with dramatic high-contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCubSFrYwEgAZ7miNrjcLD1NtGLdyROF2E7xo1iw-VJcZYL8nKKbHA5UAmlOVdCoOLmeSEmOhd9TTIEmtYLSNhGs0qFETxkgiwysDAbIGNFroVAsLHaedVOdCGVpYhmPkGQl59uHIFEEwPUhXEL62q_dJbLtPdtiq55NzcQKpAtLv30uIGB37uHfg0RKsmFh6t-VldgjxpVSlHNHv3vbw3JPA0PLtkLLhRobtPmuYowmsf36ysGQ2xHul17XCypqlnjL5mBz6koB-Uq"/>
+</div>
+<span class="font-bold">Obsidian Shell</span>
+</td>
+<td class="py-4 px-6 font-technical-data text-xs opacity-60">OS-099-DRK</td>
+<td class="py-4 px-6">Outerwear</td>
+<td class="py-4 px-6 text-secondary font-bold">$245.00</td>
+<td class="py-4 px-6 text-secondary">8 in stock</td>
+<td class="py-4 px-6"><span class="px-2 py-0.5 bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase tracking-tighter border border-secondary/30">Low Stock</span></td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-6 flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Aggressive silhouette of high-performance athletic footwear in a vivid scarlet red and deep black colorway. The shoes are set against a dark architectural environment with neon accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXwtt3jQPLPdmI_noUo6FAHeX3Bbo72q5knrDrFz_ZG84zQrL2gQKWSQOsZi3SR_ck1nE0OX27fTPycF9pU33HwqvE_gsaMNxWHVsFBqaVGYVA-6ffqxc0904CAIyinW0UdAUIKWMvvZ2h53Gcd6OzSTS4W3uzoGAygQDSFVIIsY4XUfZhS5W3X-z3D8ZU-DMhj5RsL-0tGvsJefxyofoHyKaOr3ZVE-7Ry53mzq5fKWApF0e9kVJecZqKczl05Oraoc3et_PtPHOW"/>
+</div>
+<span class="font-bold">Velocity V1 Trainers</span>
+</td>
+<td class="py-4 px-6 font-technical-data text-xs opacity-60">VEL-V1-RED</td>
+<td class="py-4 px-6">Footwear</td>
+<td class="py-4 px-6 text-secondary font-bold">$310.00</td>
+<td class="py-4 px-6">156 in stock</td>
+<td class="py-4 px-6"><span class="px-2 py-0.5 bg-green-900/30 text-green-400 text-[10px] font-bold uppercase tracking-tighter border border-green-500/30">Active</span></td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="p-2 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ADD PRODUCT FORM -->
+<section class="hidden max-w-4xl mx-auto" id="section-add-product">
+<div class="bg-surface-container-low border border-outline-variant p-10">
+<h3 class="font-title-md text-title-md mb-8">Create New Product Entity</h3>
+<form id="product-create-form" class="space-y-8" onsubmit="simulateUpload(event)">
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Product Name</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md focus:border-primary transition-colors" placeholder="e.g. Velocity Windbreaker" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Base Category</label>
+<select class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md focus:border-primary transition-colors">
+<option class="bg-surface">Apparel</option>
+<option class="bg-surface">Footwear</option>
+<option class="bg-surface">Accessories</option>
+<option class="bg-surface">Equipment</option>
+</select>
+</div>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Retail Price (USD)</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md focus:border-primary transition-colors" placeholder="0.00" type="number"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Initial SKU</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md focus:border-primary transition-colors" placeholder="AUTO-GENERATE" type="text"/>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Product Description</label>
+<textarea class="w-full bg-transparent border-b border-outline-variant py-2 font-body-md focus:border-primary transition-colors resize-none" placeholder="Detail technical specifications, fit guidelines, and material composition..." rows="4"></textarea>
+</div>
+<div class="space-y-4">
+<label class="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">Media Assets</label>
+<div class="border-2 border-dashed border-outline-variant p-12 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer relative group overflow-hidden" id="dropzone">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2 group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-md text-on-surface-variant">Drag and drop high-res photography or <span class="text-primary underline">browse files</span></p>
+<p class="text-[10px] text-on-surface-variant opacity-50 mt-2 uppercase tracking-widest">Supports JPG, PNG, WEBP (Max 10MB per file)</p>
+<!-- PROGRESS OVERLAY -->
+<div class="absolute inset-0 bg-surface-container flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity" id="upload-overlay">
+<div class="w-48 h-1 bg-outline-variant overflow-hidden rounded-full mb-4">
+<div class="w-0 h-full bg-primary transition-all duration-300" id="progress-bar"></div>
+</div>
+<p class="font-technical-data text-xs uppercase tracking-widest text-primary" id="upload-status">Uploading to Storage...</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-4 pt-4">
+<button class="px-8 py-3 font-label-caps text-label-caps uppercase tracking-widest border border-outline-variant hover:bg-surface-variant transition-colors" onclick="showSection('inventory')" type="button">Cancel</button>
+<button class="px-8 py-3 font-label-caps text-label-caps uppercase tracking-widest bg-primary text-on-primary hover:opacity-90 active:scale-95 transition-all" type="submit">Publish Product</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.getElementById('section-dashboard').classList.add('hidden');
+            document.getElementById('section-inventory').classList.add('hidden');
+            document.getElementById('section-add-product').classList.add('hidden');
+
+            // Show target section
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+
+            // Update Page Title
+            const titleMap = {
+                'dashboard': 'Performance Dashboard',
+                'inventory': 'Global Inventory',
+                'add-product': 'New Product Catalog'
+            };
+            document.getElementById('page-title').textContent = titleMap[sectionId];
+
+            // Update Nav Styles
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold', 'translate-x-1');
+                item.classList.add('text-on-surface-variant', 'hover:bg-surface-variant');
+            });
+
+            const activeNav = document.getElementById('nav-' + (sectionId === 'add-product' ? 'inventory' : sectionId));
+            if(activeNav) {
+                activeNav.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold', 'translate-x-1');
+                activeNav.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant');
+            }
+        }
+
+        function simulateUpload(e) {
+            e.preventDefault();
+            const overlay = document.getElementById('upload-overlay');
+            const progress = document.getElementById('progress-bar');
+            const status = document.getElementById('upload-status');
+            
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    status.textContent = "Upload Complete - Syncing DB";
+                    setTimeout(() => {
+                        alert("Product created successfully in the Playbook Ecosystem.");
+                        overlay.classList.add('opacity-0', 'pointer-events-none');
+                        progress.style.width = '0%';
+                        showSection('inventory');
+                    }, 1000);
+                } else {
+                    width += Math.random() * 15;
+                    if (width > 100) width = 100;
+                    progress.style.width = width + '%';
+                }
+            }, 200);
+        }
+
+        // Initialize drag and drop visual feedback
+        const dropzone = document.getElementById('dropzone');
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-primary', 'bg-primary/5');
+        });
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('border-primary', 'bg-primary/5');
+        });
+    </script>
+<script type="module" src="js/admin-page.js"></script>
+</body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Journal | PLAYBOOK</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#ffb3b1",
+                        "on-background": "#e5e2e1",
+                        "background": "#131313",
+                        "surface": "#131313",
+                        "surface-container": "#201f1f",
+                        "on-surface-variant": "#e4bebc",
+                        "outline-variant": "#5b403f"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Playfair Display"],
+                        "body-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["72px", {"lineHeight": "80px", "fontWeight": "900"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<nav class="bg-background/90 backdrop-blur-md text-primary border-b border-outline-variant sticky top-0 z-50">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-container-max mx-auto">
+        <div class="font-display-xl text-2xl text-on-background font-black">PLAYBOOK</div>
+        <div class="hidden md:flex gap-8">
+            <a class="text-on-surface-variant hover:text-primary" href="index.html">Home</a>
+            <a class="text-on-surface-variant hover:text-primary" href="about.html">About</a>
+            <a class="text-on-surface-variant hover:text-primary" href="shop.html">Shop</a>
+            <a class="text-primary border-t-2 border-primary pt-1" href="contact.html">Journal</a>
+        </div>
+    </div>
+</nav>
+
+<main class="px-margin-mobile md:px-margin-desktop py-20 max-w-container-max mx-auto">
+    <h1 class="font-display-xl text-display-xl text-on-background mb-8">Journal</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <article class="border border-outline-variant p-6">
+            <h3 class="text-xl font-bold text-on-background mb-3">The Science of the 240 GSM</h3>
+            <p class="text-on-surface-variant mb-4">Heavy fabric. Premium quality. We explore what makes our signature weight the gold standard in streetwear.</p>
+            <a href="#" class="text-primary hover:text-on-background">Read more →</a>
+        </article>
+        <article class="border border-outline-variant p-6">
+            <h3 class="text-xl font-bold text-on-background mb-3">Behind the Design</h3>
+            <p class="text-on-surface-variant mb-4">Every piece tells a story. Discover the inspiration and craftsmanship that drives each collection drop.</p>
+            <a href="#" class="text-primary hover:text-on-background">Read more →</a>
+        </article>
+    </div>
+    <div class="mt-12">
+        <a href="shop.html" class="inline-block bg-primary text-black px-8 py-3 rounded hover:opacity-80">Back to Shop</a>
+    </div>
+</main>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
